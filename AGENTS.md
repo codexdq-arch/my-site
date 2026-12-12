@@ -8,7 +8,7 @@
 双击 `index.html`，或在终端执行 `open index.html`。
 
 ## 文件结构
-- `index.html` —— 页面本体（HTML + 内联 CSS，396 行）
+- `index.html` —— 页面本体（HTML + 内联 CSS，405 行）
 - `hello.txt` —— 与本页面无关的一行测试笔记
 - `AGENTS.md` —— 本说明书
 - `CLAUDE.md` —— 只有一行 `@AGENTS.md`，让 Claude Code 读到本文件
