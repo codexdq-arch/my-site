@@ -187,13 +187,24 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* 网格子项默认是 min-width:auto，不肯小于内容里最长的不可断词。
+     一旦这里出现长链接、长英文名，就会把格子撑破、文字顶到边缘。
+     强制允许收缩，文字就一定留在格子里。 */
+  .work > div { min-width: 0; }
+
   .work h3 {
     margin: 0 0 6px;
     font-size: 18px;
     line-height: 1.45;
+    overflow-wrap: anywhere;
   }
 
-  .work p { margin: 0; font-size: 15px; color: var(--muted); }
+  .work p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
 
   /* 最近在学 */
   .learning {
@@ -255,6 +266,30 @@
     background: var(--accent-soft);
     border-radius: 8px;
   }
+
+  /* 友情链接 */
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    /* 窄屏自动变成一列；桌面排成三列 */
+    grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+    gap: 12px;
+  }
+
+  .link-item {
+    display: block;
+    padding: 14px 16px;
+    background: var(--surface-strong);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--accent);
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .link-item:hover { border-color: var(--accent); }
 
   /* ---------------- 页脚 ---------------- */
   .site-footer {
@@ -339,6 +374,16 @@
           <span class="contact-value chip">你的微信号</span>
         </div>
       </div>
+    </section>
+
+    <!-- ⑥ 友情链接 -->
+    <section class="card" id="links" aria-labelledby="links-title">
+      <h2 id="links-title">友情链接</h2>
+      <ul class="links">
+        <li><a class="link-item" href="#">朋友A</a></li>
+        <li><a class="link-item" href="#">朋友B</a></li>
+        <li><a class="link-item" href="#">朋友C</a></li>
+      </ul>
     </section>
 
   </main>
