@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>（你的名字）· 个人小站</title>
+<style>
+  /* ============================================================
+     想换配色，只改下面这几个变量就够了
+     ============================================================ */
+  :root {
+    --bg: #faf6ef;                              /* 页面底色（暖米白） */
+    --surface: #fffdf8;                         /* 区块卡片底色 */
+    --surface-strong: #f6efe3;                  /* 卡片内小条目底色 */
+    --border: #e7ddce;                          /* 描边 */
+    --text: #33302b;                            /* 正文主色（深灰，非纯黑） */
+    --muted: #6f665c;                           /* 次要文字 */
+    --accent: #2f6b5c;                          /* 强调色（墨绿） */
+    --accent-soft: rgba(47, 107, 92, 0.10);     /* 强调色浅底 */
+    --radius: 18px;
+    --wrap: 880px;                              /* 内容最大宽度 */
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(47, 107, 92, 0.05), transparent 62%),
+      radial-gradient(760px 520px at 102% 0%, rgba(186, 152, 106, 0.13), transparent 58%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 17px;
+    line-height: 1.85;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* 统一的内容容器：左右留白随屏幕宽度变化，永不撑破 */
+  .wrap {
+    width: 100%;
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding-inline: clamp(18px, 5vw, 40px);
+  }
+
+  /* ---------------- 顶部标题区 ---------------- */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(28px, 5vw, 44px);
+    align-items: center;
+    padding-block: clamp(56px, 11vw, 104px) clamp(36px, 7vw, 56px);
+  }
+
+  @media (min-width: 640px) {
+    .hero { grid-template-columns: 1fr auto; }
+  }
+
+  .eyebrow {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 3px 12px;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(42px, 10.5vw, 72px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .tagline {
+    margin: 18px 0 0;
+    font-size: clamp(17px, 4.2vw, 21px);
+    color: var(--text);
+  }
+
+  .meta {
+    margin: 12px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* 头像占位：纯色块。换成自己的照片时，删掉这里的 background：
+     改成 background: url(照片.jpg) center / cover; 即可 */
+  .avatar {
+    width: clamp(104px, 26vw, 140px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #ffffff;
+    background: linear-gradient(140deg, #3f7a6a, #2f6b5c 65%, #245247);
+    border: 1px solid rgba(47, 107, 92, 0.28);
+    box-shadow: 0 14px 34px rgba(47, 107, 92, 0.18);
+    justify-self: start;
+  }
+
+  /* ---------------- 四个区块 ---------------- */
+  .card {
+    margin-top: clamp(32px, 7vw, 64px);
+    padding: clamp(26px, 6vw, 44px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow:
+      0 1px 2px rgba(60, 50, 38, 0.04),
+      0 12px 32px rgba(60, 50, 38, 0.05);
+  }
+
+  .card h2 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 22px;
+    font-size: clamp(24px, 5.6vw, 32px);
+    line-height: 1.3;
+    font-weight: 700;
+  }
+
+  /* 标题前的小橙条 */
+  .card h2::before {
+    content: "";
+    flex: none;
+    width: 5px;
+    height: 1.05em;
+    border-radius: 3px;
+    background: var(--accent);
+  }
+
+  .card p { margin: 0; color: var(--muted); }
+  .card p + p { margin-top: 12px; }
+  .card .lead { color: var(--text); }
+
+  /* 三件事 */
+  .works {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+
+  .work {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    padding: 18px 20px;
+    background: var(--surface-strong);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  .work-num {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .work h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  .work p { margin: 0; font-size: 15px; color: var(--muted); }
+
+  /* 最近在学 */
+  .learning {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .learning li {
+    position: relative;
+    padding-left: 20px;
+    color: var(--muted);
+  }
+
+  .learning li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.72em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* 联系方式 */
+  .contact-list { display: grid; gap: 12px; }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    padding: 16px 18px;
+    background: var(--surface-strong);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  .contact-label {
+    flex: none;
+    min-width: 4em;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .contact-value {
+    font-size: 16px;
+    word-break: break-all;
+  }
+
+  .chip {
+    padding: 2px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 15px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 8px;
+  }
+
+  /* ---------------- 页脚 ---------------- */
+  .site-footer {
+    padding-block: clamp(48px, 9vw, 72px) clamp(48px, 9vw, 64px);
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ① 顶部：名字 + 一句话定位 -->
+  <header class="hero wrap">
+    <div>
+      <p class="eyebrow">个人小站</p>
+      <h1>（你的名字）</h1>
+      <p class="tagline">（一句话说明你在做什么，让访客三秒内明白）</p>
+      <p class="meta">（城市）·（职业／身份）· 目前在（正在做的事）</p>
+    </div>
+    <div class="avatar" aria-hidden="true">头像<br />占位</div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ② 我是谁 -->
+    <section class="card" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">我是谁</h2>
+      <p class="lead">（两三句话介绍自己：你现在做什么、擅长什么、为什么做这件事。）</p>
+      <p>（可以补一句更容易记住的细节，比如你的工作方式、你的风格，或者一个具体的小成果。）</p>
+    </section>
+
+    <!-- ③ 我做过的三件事 -->
+    <section class="card" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">我做过的三件事</h2>
+      <ol class="works">
+        <li class="work">
+          <span class="work-num" aria-hidden="true">01</span>
+          <div>
+            <h3>（项目一名称）</h3>
+            <p>（一句话说明：这是什么、为谁做的、结果怎么样。）</p>
+          </div>
+        </li>
+        <li class="work">
+          <span class="work-num" aria-hidden="true">02</span>
+          <div>
+            <h3>（项目二名称）</h3>
+            <p>（一句话说明：这是什么、为谁做的、结果怎么样。）</p>
+          </div>
+        </li>
+        <li class="work">
+          <span class="work-num" aria-hidden="true">03</span>
+          <div>
+            <h3>（项目三名称）</h3>
+            <p>（一句话说明：这是什么、为谁做的、结果怎么样。）</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ④ 最近在学什么 -->
+    <section class="card" id="learning" aria-labelledby="learning-title">
+      <h2 id="learning-title">最近在学什么</h2>
+      <ul class="learning">
+        <li>（正在学的东西一，以及学到哪儿了。）</li>
+        <li>（正在学的东西二，为什么想学它。）</li>
+        <li>（正在读的一本书或一门课。）</li>
+      </ul>
+    </section>
+
+    <!-- ⑤ 怎么联系我 -->
+    <section class="card" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">怎么联系我</h2>
+      <p>（一句话邀请：有事直接发邮件，或者加微信聊。）</p>
+      <div class="contact-list" style="margin-top: 16px;">
+        <div class="contact-row">
+          <span class="contact-label">邮箱</span>
+          <a class="contact-value" href="mailto:you@example.com">you@example.com</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">微信</span>
+          <span class="contact-value chip">你的微信号</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer wrap">
+    © 2026 （你的名字）
+  </footer>
+
+</body>
+</html>
